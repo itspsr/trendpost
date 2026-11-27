@@ -9,7 +9,7 @@ import streamlit as st
 from st_keyup import st_keyup
 
 from trendpost.collectors.run import gather
-from trendpost.config import load
+from trendpost.config import Settings, load
 from trendpost.package import generate, intent
 from trendpost.publishing import publish
 from trendpost.ranking.topics import rank
@@ -19,7 +19,7 @@ from trendpost.xtext.formatting import count, valid
 def copy_button(label: str, value: str) -> None:
     encoded = base64.b64encode(value.encode()).decode()
     st.iframe(
-        f"""<button style="font:16px system-ui;padding:8px 14px;cursor:pointer" onclick="copyValue(this)">{escape(label)}</button>
+        f"""<button style="font:600 14px system-ui;padding:8px 16px;cursor:pointer;background:#17232e;color:#effaff;border:1px solid #405464;border-radius:22px" onclick="copyValue(this)">{escape(label)}</button>
     <script>async function copyValue(b){{try{{let v=new TextDecoder().decode(Uint8Array.from(atob('{encoded}'),c=>c.charCodeAt(0)));await navigator.clipboard.writeText(v);b.textContent='Copied';}}catch(e){{b.textContent='Select the field above and copy manually';}}}}</script>""",
         height=50,
     )
@@ -27,11 +27,12 @@ def copy_button(label: str, value: str) -> None:
 
 def app() -> None:
     logo = str(Path(__file__).parent / "assets" / "logo.png")
-    st.set_page_config(page_title="TrendPost", page_icon=logo)
+    st.set_page_config(page_title="TrendPost | Trend studio", page_icon=logo, layout="wide")
     st.logo(logo, size="large")
-    st.title("TrendPost")
+    st.html((Path(__file__).parent / "assets" / "studio.css").read_text("utf8"))
     s = load()
     with st.sidebar:
+        st.header("Studio settings")
         for field, options in {
             "region": ["IN", "US", "global"],
             "tone": ["informative", "witty", "professional", "Hinglish"],
@@ -56,7 +57,9 @@ def app() -> None:
     signature = s.model_dump_json()
     if state.get("settings") != signature:
         state.update(settings=signature, topics=[], package=None)
-    if st.button("Fetch trends"):
+    st.html(f"""<header class="tp-mast"><div class="tp-kicker">TRENDPOST / {escape(s.region.upper())}</div>
+        <h1>Trend studio</h1><p>Discover the last 24 hours of public conversation. Draft a post for X.</p></header>""")
+    if st.button("Fetch trends", type="primary", icon=":material/radar:"):
         state.package = None
         with st.spinner("Reading public feeds…"):
             items, warnings = gather(s)
@@ -65,33 +68,43 @@ def app() -> None:
             st.warning(warning)
         if not state.topics:
             st.info("No eligible items in the last 24 hours.")
-    if not state.topics:
-        return
-    st.dataframe(
-        [
-            {
-                "Rank": i,
-                "Score": t.score,
-                "Headline": t.items[0].title,
-                "Sources": ", ".join(sorted({v.source for v in t.items})),
-                "Flagged": t.flagged,
-            }
-            for i, t in enumerate(state.topics, 1)
-        ],
-        hide_index=True,
-    )
-    for i, t in enumerate(state.topics, 1):
-        with st.expander(f"Sources and score · #{i}"):
-            st.json(t.parts)
-            for v in t.items:
-                st.link_button(v.source + " · " + v.title, str(v.url))
+    feed, composer = st.columns([1, 1.15], gap="large")
+    with feed:
+        st.subheader("Trend feed")
+        if not state.topics:
+            st.html(
+                '<section class="tp-empty"><h3>No trends fetched yet</h3><p>Fetch trends to rank recent stories for your region and niches.</p></section>'
+            )
+        for i, topic in enumerate(state.topics, 1):
+            lead = topic.items[0]
+            sources = " · ".join(sorted({entry.source for entry in topic.items}))
+            flag = " · Flagged" if topic.flagged else ""
+            st.html(f"""<article class="tp-row {"lead" if i == 1 else ""}"><span class="tp-kicker">RANK {i:02d}</span>
+                <span class="tp-metric">{topic.score:.1f} / 100</span><h3>{escape(lead.title)}</h3>
+                <p>{escape(sources)}{flag}</p></article>""")
+            with st.expander(f"Evidence and score · #{i}"):
+                st.json(topic.parts)
+                for entry in topic.items:
+                    st.link_button(entry.source + " · " + entry.title, str(entry.url))
+    with composer:
+        st.subheader("Post composer")
+        if not state.topics:
+            st.html(
+                '<section class="tp-empty"><h3>Your draft starts with a source</h3><p>After fetching trends, choose a story here to generate three drafts and a matching image.</p></section>'
+            )
+            return
+        compose_topic(s)
+
+
+def compose_topic(s: Settings) -> None:
+    state = st.session_state
     idx = st.selectbox(
         "Choose a topic",
         range(len(state.topics)),
         format_func=lambda i: state.topics[i].items[0].title,
     )
     topic = state.topics[idx]
-    if st.button("Generate post"):
+    if st.button("Generate post", type="primary", icon=":material/edit:"):
         with st.spinner("Preparing package…"):
             state.package = generate(topic, s)
     if not state.package:
@@ -127,7 +140,7 @@ def app() -> None:
     )
     ready = valid(text) and bool(desc.strip()) and len(desc) < 420
     if ready:
-        st.link_button("Open in X", intent(text))
+        st.link_button("Open in X", intent(text), type="primary")
         st.caption(
             "Attach the downloaded image, paste the alt text into Add description, then click Post."
         )

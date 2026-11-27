@@ -1,0 +1,17 @@
+<style>
+[data-testid="stAppViewContainer"], .stApp {background:#090d12;color:#edf4fa}
+[data-testid="stHeader"] {background:transparent}
+[data-testid="stSidebar"] {background:#10161d;border-right:1px solid #25303c}
+.block-container {max-width:1420px;padding-top:3rem}
+.tp-mast {box-sizing:border-box;position:relative;overflow:hidden;padding:36px 34px;margin-bottom:12px;border:1px solid #2b4450;border-radius:22px;background:radial-gradient(ellipse at 96% 80%,#143a41,transparent 65%),#101a24;isolation:isolate}
+.tp-mast::after {content:"";position:absolute;z-index:-1;inset:0 0 0 54%;opacity:.45;background:repeating-radial-gradient(circle at 80% 110%,transparent 0 25px,#377579 26px 27px,transparent 28px 51px);mask-image:linear-gradient(90deg,transparent,#000)}
+.tp-mast h1 {font:700 clamp(34px,4.5vw,62px)/1.1 system-ui;letter-spacing:-.06em;margin:8px 0 10px;padding:0;color:#f5faff}
+.tp-mast p,.tp-row p,.tp-empty p {margin:0;color:#b7c9d6;font:15px/1.5 system-ui}
+.tp-kicker,.tp-metric {font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:#6ae6d3}
+.tp-row,.tp-empty {background:#111922;border:1px solid #293541;border-radius:14px;padding:18px 20px;margin-bottom:8px}
+.tp-row h3,.tp-empty h3 {font:650 19px/1.32 system-ui;letter-spacing:-.025em;color:#f3f8fc;padding:5px 0;margin:0}
+.tp-row.lead {border-left:3px solid #46ddc1}
+.tp-metric {float:right;color:#a7c8d6;letter-spacing:0}
+[data-testid="stBaseButton-primary"],[data-testid="stBaseLinkButton-primary"] {border-radius:22px}
+@media(max-width:700px){.block-container{padding:3.4rem 1rem 2rem}.tp-mast{padding:24px 18px}.tp-row{padding:14px}}
+</style>

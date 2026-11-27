@@ -4,17 +4,26 @@
 
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![License MIT](https://img.shields.io/badge/license-MIT-green) ![Default mode assisted](https://img.shields.io/badge/posting-assisted-teal)
 
-**TrendPost** is a Python CLI and Streamlit app that turns trending topics from Google Trends, Google News, Hacker News and other public sources into a source-linked X (Twitter) draft. Pick from five ranked topics, compare three drafts, and take a source link, image and alt text into X. The default template writer and bundled-font news card run without API keys.
+**TrendPost discovers trending topics and turns them into source-linked X (Twitter) drafts with a matching image and alt text.** Run it locally as a Streamlit dashboard or from the Python CLI. The default workflow uses public feeds, a template writer, and a Pillow news card. You can prepare a complete draft without API keys.
 
-![TrendPost review screen showing an editable draft, weighted character counter and matching news card](docs/review.png)
+![TrendPost dashboard with ranked topics beside the X post composer](docs/studio.png)
 
-### See the workflow
+[Quick start](#quick-start-in-five-steps-windows-powershell) · [How it works](#how-it-works) · [CLI](#cli-and-output) · [Configuration](#configuration)
 
-The walkthrough replays a saved Hacker News package in the Streamlit app. It shows the ranked topic, the recommended draft, and the image description and publishing controls.
+## How it works
 
-![Recorded walkthrough of topic selection, draft review and assisted publishing controls](docs/demo.gif)
+1. **Discover.** Fetch recent items from Google Trends, Google News, Hacker News, Wikipedia pageviews and optional Reddit feeds. TrendPost filters by time, groups similar headlines and ranks up to five topics.
+2. **Check the evidence.** Open a topic’s score breakdown and source links. Choose the story you want to cover.
+3. **Draft.** Generate three variants and a matching image. Review the recommended text, weighted character count and image description. Optional hosted or local models can rewrite the draft or illustrate it.
+4. **Publish.** Open the prefilled X composer, attach the downloaded image and add its description. You decide when to post. A separate opt-in API mode supports automatic publishing.
 
-[Download the actual 1200 × 675 news card from this example](docs/example-card.jpg) · [Quick start](#quick-start-in-five-steps-windows-powershell) · [Configure providers](#configuration)
+![TrendPost demo showing the ranked feed, generated post and publishing controls](docs/demo.gif)
+
+The walkthrough uses three sample headlines in the running application. The composer and image renderer generate the example shown below.
+
+![TrendPost draft review with source attribution and image description](docs/review.png)
+
+[View the full-size generated news card](docs/example-card.jpg)
 
 ## Quick start in five steps (Windows PowerShell)
 
