@@ -1,3 +1,5 @@
+<img src="src/trendpost/ui/assets/logo.png" width="88" height="88" alt="TrendPost logo">
+
 # TrendPost
 
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![License MIT](https://img.shields.io/badge/license-MIT-green) ![Default mode assisted](https://img.shields.io/badge/posting-assisted-teal)

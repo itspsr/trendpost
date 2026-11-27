@@ -3,6 +3,7 @@
 import base64
 from datetime import UTC, datetime
 from html import escape
+from pathlib import Path
 
 import streamlit as st
 from st_keyup import st_keyup
@@ -25,7 +26,9 @@ def copy_button(label: str, value: str) -> None:
 
 
 def app() -> None:
-    st.set_page_config(page_title="TrendPost", page_icon="📰")
+    logo = str(Path(__file__).parent / "assets" / "logo.png")
+    st.set_page_config(page_title="TrendPost", page_icon=logo)
+    st.logo(logo, size="large")
     st.title("TrendPost")
     s = load()
     with st.sidebar:

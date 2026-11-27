@@ -22,6 +22,7 @@ dependencies = {file = ["requirements.txt"]}
 
 [tool.setuptools.package-data]
 "trendpost.imaging" = ["fonts/*"]
+"trendpost.ui" = ["assets/*.png"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
