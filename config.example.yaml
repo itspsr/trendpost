@@ -1,0 +1,20 @@
+region: IN
+niches: [tech, education]
+queries: []
+subreddits: []
+safe_mode: true
+weights: {recency: 0.35, sources: 0.30, popularity: 0.20, niche: 0.15}
+tone: informative
+language: English
+persona: ""
+writer: template
+models: {openai: gpt-4.1-mini, gemini: gemini-2.5-flash, anthropic: claude-sonnet-4-6, ollama: llama3.2}
+image: card
+image_models: {openai: gpt-image-1, imagen: imagen-4.0-generate-001}
+style: flat geometric editorial illustration
+brand: TrendPost
+label_ai: true
+vision_model: ""
+embeddings_model: ""
+preferred_hashtags: []
+mode: assisted

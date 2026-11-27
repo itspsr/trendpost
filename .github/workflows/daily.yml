@@ -1,0 +1,26 @@
+name: Daily draft
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * *"
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || vars.TRENDPOST_DAILY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install .
+      - run: trendpost run --region IN --niche tech --pick auto --mode assisted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trendpost-${{ github.run_id }}
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
