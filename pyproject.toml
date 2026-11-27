@@ -5,11 +5,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "trendpost"
 version = "0.1.0"
-description = "Turn public trend signals into source-linked X drafts"
+description = "TrendPost turns trending topics into source-linked X (Twitter) drafts with images and alt text."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 dynamic = ["dependencies"]
+
+keywords = ["trendpost", "trend discovery", "twitter", "post generator", "streamlit", "rss"]
+
+[project.urls]
+Homepage = "https://github.com/itspsr/trendpost"
+Repository = "https://github.com/itspsr/trendpost.git"
+Issues = "https://github.com/itspsr/trendpost/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1"]

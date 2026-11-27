@@ -1,10 +1,10 @@
 <img src="src/trendpost/ui/assets/logo.png" width="88" height="88" alt="TrendPost logo">
 
-# TrendPost
+# TrendPost — open-source X (Twitter) post generator
 
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![License MIT](https://img.shields.io/badge/license-MIT-green) ![Default mode assisted](https://img.shields.io/badge/posting-assisted-teal)
 
-Turn the last 24 hours of public trend signals into one reviewable X post. Pick from five ranked topics, compare three drafts, and take a source link, image and alt text into X. The default template writer and bundled-font news card run without API keys.
+**TrendPost** is a Python CLI and Streamlit app that turns trending topics from Google Trends, Google News, Hacker News and other public sources into a source-linked X (Twitter) draft. Pick from five ranked topics, compare three drafts, and take a source link, image and alt text into X. The default template writer and bundled-font news card run without API keys.
 
 ![TrendPost review screen showing an editable draft, weighted character counter and matching news card](docs/review.png)
 
