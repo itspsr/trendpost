@@ -10,6 +10,10 @@
 
 [Quick start](#quick-start-in-five-steps-windows-powershell) · [How it works](#how-it-works) · [CLI](#cli-and-output) · [Configuration](#configuration)
 
+[Try the interactive demo](https://itspsr.github.io/trendpost/) · [Browse the demo model](docs/model.mjs)
+
+The browser demo runs locally with three curated stories and a deterministic template model. Choose a story and style, edit the draft, copy alt text and download its news card. To run the demo from a checkout, use `python -m http.server 8000 --directory docs` and open `http://localhost:8000`.
+
 ## How it works
 
 1. **Discover.** Fetch recent items from Google Trends, Google News, Hacker News, Wikipedia pageviews and optional Reddit feeds. TrendPost filters by time, groups similar headlines and ranks up to five topics.
