@@ -2,6 +2,8 @@
 
 # TrendPost — open-source X (Twitter) post generator
 
+[Project overview](https://itspsr.github.io/work/trendpost.html)
+
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![License MIT](https://img.shields.io/badge/license-MIT-green) ![Default mode assisted](https://img.shields.io/badge/posting-assisted-teal)
 
 **TrendPost discovers trending topics and turns them into source-linked X (Twitter) drafts with a matching image and alt text.** Run it locally as a Streamlit dashboard or from the Python CLI. The default workflow uses public feeds, a template writer, and a Pillow news card. You can prepare a complete draft without API keys.
